@@ -11,7 +11,7 @@ label:has(input:checked){background:#b9e8c9!important;color:#103e2d;border:2px s
 .source-code{margin:8px 0 12px;padding:10px 14px;background:#edf3f9;border-left:5px solid #466a91;border-radius:0 8px 8px 0}.source-code code{display:inline-block;margin-top:3px;font:700 18px/1.45 ui-monospace,Consolas,monospace;color:#173b34}
 
 .answer-program-tokens{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;flex-wrap:wrap}.answer-program-token{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font-size:12px;font-weight:700}.answer-program-icon{width:30px;height:30px;object-fit:contain;flex:none}.answer-program-plus{font-size:15px;color:#648059}.icon-program-choice .program-row{gap:5px}.icon-program-choice .program-tile{min-height:54px}.icon-program-choice .program-value{padding:3px 5px}@media(max-width:700px){.answer-program-icon{width:24px;height:24px}.answer-program-token{font-size:10px}.icon-program-choice .program-row{gap:3px}}
- .program-number{display:none!important}</style><main><header><small>DIGITÁLIS KULTÚRA · KODU GAME LAB</small><h1>Játékosok és játékvilágok</h1><p>28 feladat · 30 pont · 35 perc</p></header><form id="quiz"><section id="setup"><label>Diák neve <input type="text" id="student" required maxlength="80" autocomplete="off"></label><label>Évfolyam / osztály <select id="schoolClass" required><option value="">Válassz osztályt…</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9ny">9ny</option><option value="9g">9g</option><option value="10g">10g</option><option value="egyeb">Egyéb</option></select></label><label id="other-class-label" hidden>Egyéb osztály megadása <input type="text" id="otherClass" maxlength="50" autocomplete="off"></label><p>Irányítsd a szereplőket, alakítsd a terepet, majd keresd meg a hibát a próbajátékokban. A feladatok és programcsempék magyarul szerepelnek. A <b>HA</b> mező a feltételt, a <b>CSINÁLD</b> mező a műveletet jelöli. Csak a megadott szabályokkal számolj. A teszt 35 perces. A válaszaidat a beadásig módosíthatod.</p><details><summary>Ponthatárok</summary>0–40%: 1 · 41–60%: 2 · 61–80%: 3 · 81–90%: 4 · 91–100%: 5. A százalékot egészre kerekítjük.</details><button type="button" id="start-test">Teszt indítása</button></section><p id="countdown" hidden>Hátralévő idő: 35:00</p><section id="result" hidden tabindex="-1" aria-live="polite"></section><div id="items" hidden></div><button id="submit" hidden>Beadás és értékelés</button></form></main><script>
+ .program-number{display:none!important}</style><main><header><small>DIGITÁLIS KULTÚRA · KODU GAME LAB</small><h1>Játékosok és játékvilágok</h1><p>28 feladat · 30 pont · 35 perc</p></header><form id="quiz"><section id="setup"><label>Diák neve <input type="text" id="student" required maxlength="80" autocomplete="off"></label><label>Évfolyam / osztály <select id="schoolClass" required><option value="">Válassz osztályt…</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9ny">9ny</option><option value="9g">9g</option><option value="10g">10g</option><option value="egyeb">Egyéb</option></select></label><label id="other-class-label" hidden>Egyéb osztály megadása <input type="text" id="otherClass" maxlength="50" autocomplete="off"></label><p>Irányítsd a szereplőket, alakítsd a terepet, majd keresd meg a hibát a próbajátékokban. A feladatok és programcsempék magyarul szerepelnek. A <b>HA</b> mező a feltételt, a <b>CSINÁLD</b> mező a műveletet jelöli. Csak a megadott szabályokkal számolj. A teszt 35 perces. Figyelem: az első kattintásod végleges, a választ utána nem módosíthatod.</p><details><summary>Ponthatárok</summary>0–40%: 1 · 41–60%: 2 · 61–80%: 3 · 81–90%: 4 · 91–100%: 5. A százalékot egészre kerekítjük.</details><button type="button" id="start-test">Teszt indítása</button></section><p id="countdown" hidden>Hátralévő idő: 35:00</p><section id="result" hidden tabindex="-1" aria-live="polite"></section><div id="items" hidden></div><button id="submit" hidden>Beadás és értékelés</button></form></main><script>
 const singles=[
 ["Kodu akkor ugorjon, amikor lenyomod a szóközt. Mi kerüljön a HA mezőbe?","",["Kodu ugrik","A szóköz le van nyomva","Kodu földet ér"],1,"A szóköz lenyomása indítja el az ugrást, ezért ez a feltétel."],
 ["A program szabálya: HA Kodu meglát egy almát → CSINÁLD: induljon el az alma felé. Az alma néhány lépésre van, Kodu még nem érte el. Mi Kodu következő művelete?","HA almát lát → CSINÁLD felé mozog",["Helyben marad, amíg az alma hozzá nem ér","Azonnal megeszi az almát","Elindul az alma felé"],2,"A látás kiváltja a mozgást. Az evéshez külön művelet kell."],
@@ -26,7 +26,7 @@ const builds=[
 ["Programozd be a második játékost! A társad a nyilakat használja. A te karaktered a W, A, S, D billentyűkkel mozogjon.",["W, A, S vagy D billentyűt nyomsz","nyílbillentyűt nyomsz","másik játékost lát"],0,["ugrik","a lenyomott billentyű irányába mozog","a másik játékos felé fordul"],1,"A második karakter saját szabályában a WASD billentyűcsoporthoz kell irányított mozgást rendelni."]];
 const classSelect=document.querySelector('#schoolClass'),otherClassInput=document.querySelector('#otherClass'),otherClassLabel=document.querySelector('#other-class-label');classSelect.addEventListener('change',()=>{let other=classSelect.value==='egyeb';otherClassLabel.hidden=!other;otherClassInput.required=other;if(!other)otherClassInput.value=''});
 const ICONS_BASE='https://blankagyorffi.github.io/sulitesztek/kodu-ikonok/';const items=document.querySelector('#items'),keys=[],reasons=[],groups=[],partLabels=[],taskLabels=[];
-function box(i,p,t){let f=document.createElement('fieldset');f.innerHTML='<legend>'+i+'. feladat · '+p+' pont</legend><p><b>'+t+'</b></p><p class="one-try"><b>Figyelem:</b> a válaszaidat a beadásig módosíthatod.</p>';items.append(f);taskLabels.push(String(i));return f}
+function box(i,p,t){let f=document.createElement('fieldset');f.innerHTML='<legend>'+i+'. feladat · '+p+' pont</legend><p><b>'+t+'</b></p><p class="one-try"><b>Figyelem:</b> az első kattintásod végleges, a választ utána nem módosíthatod.</p>';items.append(f);taskLabels.push(String(i));return f}
 function tileHTML(tag,value,extra=''){return '<span class="program-tile '+extra+'"><span class="program-tag">'+tag+'</span><span class="program-value">'+value+'<b class="program-plus">＋</b></span></span>'}
 function earlyOption(f,qi,oi,text,kind){let n=oi+1,content='';if(kind==='ha')content='<span class="program-row"><span class="program-number">'+n+'</span>'+tileHTML('HA',text)+'</span>';else if(kind==='do')content='<span class="program-row"><span class="program-number">'+n+'</span>'+tileHTML('HA','Almát lát')+'<span class="program-join">+</span>'+tileHTML('CSINÁLD',text,'do')+'</span>';else if(kind==='rule'){let p=text.split(' → ');content='<span class="program-row"><span class="program-number">'+n+'</span>'+tileHTML('HA',p[0].replace(/^HA /,''))+'<span class="program-join">+</span>'+tileHTML('CSINÁLD',(p[1]||'').replace(/^CSINÁLD /,''),'do')+'</span>'}else content='<span class="program-row"><span class="program-number">'+n+'</span>'+tileHTML(kind==='test'?'PRÓBA':kind==='key'?'BILLENTYŰ':'ESZKÖZ',text,'do')+'</span>';f.insertAdjacentHTML('beforeend','<label class="program-choice"><input type="radio" name="q'+qi+'" value="'+oi+'">'+content+'</label>')}
 
@@ -68,7 +68,8 @@ function shuffleRadioChoices(field){const byName=new Map();field.querySelectorAl
 function answerPartIndex(name,questionIndex){const suffix=String(name).slice(('q'+questionIndex).length);return suffix.startsWith('_')?Number(suffix.slice(1)):0}
 function limitChoicesToThree(){const fields=[...items.querySelectorAll('fieldset')];fields.forEach((field,qi)=>{const byName=new Map();field.querySelectorAll('input[type="radio"]').forEach(input=>{const group=byName.get(input.name)||[];group.push(input);byName.set(input.name,group)});for(const [name,controls] of byName){while(controls.length>3){const key=keys[qi][answerPartIndex(name,qi)],victim=[...controls].reverse().find(c=>String(c.value)!==String(key));if(!victim)break;victim.closest('label')?.remove();controls.splice(controls.indexOf(victim),1)}}field.querySelectorAll('select').forEach(select=>{const opts=[...select.options],choiceOpts=opts.filter(o=>o.value!=='');while(choiceOpts.length>3){const selIndex=[...field.querySelectorAll('select')].indexOf(select),key=keys[qi][selIndex]??keys[qi][0],victim=[...choiceOpts].reverse().find(o=>String(o.value)!==String(key));if(!victim)break;victim.remove();choiceOpts.splice(choiceOpts.indexOf(victim),1)}})})}
 limitChoicesToThree();
-const originalFields=[...items.querySelectorAll('fieldset')],questionOrder=shuffledCopy(originalFields.map((_,i)=>i));questionOrder.forEach((oldIndex,newIndex)=>{const field=originalFields[oldIndex];field.querySelectorAll('[name]').forEach(control=>{control.name=control.name.replace(/^q\d+/, 'q'+newIndex)});items.appendChild(field)});for(const list of [keys,reasons,groups,partLabels,taskLabels]){const ordered=questionOrder.map(i=>list[i]);list.splice(0,list.length,...ordered)}items.querySelectorAll('fieldset').forEach(shuffleRadioChoices);
+const STATE_KEY='kodu-teszt-allapot-v1',TEST_MS=35*60*1000;let savedState=null,resultSaved=false,submissionId='';try{const st=JSON.parse(localStorage.getItem(STATE_KEY));if(st&&Date.now()<st.endTime+2*60*60*1000)savedState=st;else localStorage.removeItem(STATE_KEY)}catch(e){}
+const originalFields=[...items.querySelectorAll('fieldset')],questionOrder=savedState&&savedState.order&&savedState.order.length===originalFields.length?savedState.order:shuffledCopy(originalFields.map((_,i)=>i));questionOrder.forEach((oldIndex,newIndex)=>{const field=originalFields[oldIndex];field.querySelectorAll('[name]').forEach(control=>{control.name=control.name.replace(/^q\d+/, 'q'+newIndex)});items.appendChild(field)});for(const list of [keys,reasons,groups,partLabels,taskLabels]){const ordered=questionOrder.map(i=>list[i]);list.splice(0,list.length,...ordered)}items.querySelectorAll('fieldset').forEach(shuffleRadioChoices);
 const maxPoints=keys.reduce((s,k)=>s+k.length,0);
 const emptyMeter=document.createElement('p');emptyMeter.id='empty-meter';emptyMeter.innerHTML='<b>Üres részek: <span id="empty-count">0</span> · Pillanatnyi pont: <span id="live-points">0</span>/'+maxPoints+' <span id="live-grade-wrap" hidden>· Eddigi jegy: <span id="live-grade"></span></span><br><span id="max-grade-line">Ha a hátralévő kérdéseket mind jól válaszolod meg, még elérhető: <span id="max-grade"></span></span></b><br><small>A még meg nem válaszolt részek egyelőre 0 pontnak számítanak.</small>';items.prepend(emptyMeter);
 function missingParts(){let m=[];keys.forEach((parts,i)=>parts.forEach((_,j)=>{let name='q'+i+(parts.length===1?'':'_'+j),els=[...document.querySelectorAll('[name="'+name+'"]')],empty=els.length&&els[0].tagName==='SELECT'?!els[0].value:els.length&&!els.some(e=>e.checked);if(empty)m.push((taskLabels[i]||('Ikon '+(i-13)))+' – '+partLabels[i][j])}));return m}
@@ -121,8 +122,8 @@ function makeReportPages(student,className,score,sectionScores,details){
 }
 function pdfFromCanvases(canvases){const encoder=new TextEncoder(),chunks=[];let pos=0;function addText(s){let b=encoder.encode(s);chunks.push(b);pos+=b.length}function addBytes(b){chunks.push(b);pos+=b.length}let pageData=canvases.map(c=>{let raw=atob(c.toDataURL('image/jpeg',0.9).split(',')[1]),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return bytes});let count=2+pageData.length*3,offsets=new Array(count+1).fill(0);addText('%PDF-1.4\n');function obj(id,body){offsets[id]=pos;addText(id+' 0 obj\n'+body+'\nendobj\n')}obj(1,'<< /Type /Catalog /Pages 2 0 R >>');let kids=pageData.map((_,i)=>(3+i*3)+' 0 R').join(' ');obj(2,'<< /Type /Pages /Kids ['+kids+'] /Count '+pageData.length+' >>');pageData.forEach((jpg,i)=>{let page=3+i*3,content=page+1,image=page+2;obj(page,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 '+image+' 0 R >> >> /Contents '+content+' 0 R >>');let stream='q\n595 0 0 842 0 0 cm\n/Im0 Do\nQ';obj(content,'<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream');offsets[image]=pos;addText(image+' 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');addBytes(jpg);addText('\nendstream\nendobj\n')});let xref=pos;addText('xref\n0 '+(count+1)+'\n0000000000 65535 f \n');for(let i=1;i<=count;i++)addText(String(offsets[i]).padStart(10,'0')+' 00000 n \n');addText('trailer\n<< /Size '+(count+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');let size=chunks.reduce((a,b)=>a+b.length,0),out=new Uint8Array(size),off=0;for(const c of chunks){out.set(c,off);off+=c.length}return new Blob([out],{type:'application/pdf'})}
 const DRIVE_RESULTS_ENDPOINT='https://script.google.com/macros/s/AKfycbz1IxrtXGTWXNXIiHj_JZSenzKCw3yETFP5OWIgA4JCtEC5f2k79AtYIvdMqFhac5pe/exec';
-function sendResultToDrive(student,className,total,sections){
-  const payload={student,class:className,points:total,maxPoints,percent:percent(total),grade:grade(total),sections:{icons:sections[4],logic:sections[0],program:sections[1],world:sections[2],challenge:sections[3]}};
+function sendResultToDrive(student,className,total,sections,durationSeconds,tasks){
+  const payload={submissionId,durationSeconds,tasks,student,class:className,points:total,maxPoints,percent:percent(total),grade:grade(total),sections:{icons:sections[4],logic:sections[0],program:sections[1],world:sections[2],challenge:sections[3]}};
   const status=document.createElement('p');
   status.id='save-status';
   status.setAttribute('role','status');
@@ -136,7 +137,7 @@ function sendResultToDrive(student,className,total,sections){
         let answer;
         try{answer=JSON.parse(t)}catch(e){throw new Error('nem a várt válasz érkezett (telepítési beállítás).')}
         if(!answer.ok)throw new Error(answer.error);
-        status.textContent='✔ Az eredmény bekerült a táblázatba.';
+        resultSaved=true;status.textContent='✔ Az eredmény bekerült a táblázatba.';
       })
       .catch(err=>{
         status.textContent='✖ A mentés nem sikerült vagy nem igazolható: '+err.message+' Szólj a tanárodnak! ';
@@ -150,9 +151,84 @@ function sendResultToDrive(student,className,total,sections){
   send();
 }
 function downloadReportPDF(student,className,score,sectionScores,details){let pdf=pdfFromCanvases(makeReportPages(student,className,score,sectionScores,details)),url=URL.createObjectURL(pdf),a=document.createElement('a'),safe=student.trim().replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,'_')||'diak';a.href=url;a.download='Kodu-eredmeny-'+safe+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-function finish(autoEnd=false){if(finished||!started)return;finished=true;clearInterval(timerInterval);let data=quizData(),classChoice=document.querySelector('#schoolClass').value,className=classChoice==='egyeb'?document.querySelector('#otherClass').value.trim():classChoice,total=0,sub=[0,0,0,0,0],details=[];items.querySelectorAll('fieldset').forEach((f,i)=>{let points=0,parts=[];keys[i].forEach((k,j)=>{let name='q'+i+(keys[i].length===1?'':'_'+j),chosen=data.get(name),correct=String(chosen)===String(k),score=Number(correct);points+=score;let controls=[...f.querySelectorAll('[name="'+name+'"]')],selectedText='Kihagyva',expectedText='—';if(controls.length&&controls[0].tagName==='SELECT'){let sel=controls[0];selectedText=sel.value?sel.options[sel.selectedIndex].text:'Kihagyva';let opt=[...sel.options].find(o=>o.value===String(k));expectedText=opt?opt.text:'—'}else{let selected=controls.find(c=>c.checked),expected=controls.find(c=>c.value===String(k));selectedText=selected?textOfChoice(selected):'Kihagyva';expectedText=expected?textOfChoice(expected):reasons[i][0]}let why=reasons[i][1]||'A helyes válasz teljesíti a feladatban megadott feltételt.';if(!correct)why=(selectedText==='Kihagyva'?'Üresen maradt, ezért erre a részre 0 pont jár. ':'A megjelölt válasz nem teljesíti a feladat feltételét. ')+why;parts.push({label:partLabels[i][j]||'Válasz',points:score,max:1,selected:selectedText,expected:expectedText,why})});total+=points;sub[groups[i]]+=points;details.push({title:taskLabels[i]+' feladat',prompt:f.querySelector('p')?.innerText||'',points,max:keys[i].length,parts});f.disabled=true});let student=document.querySelector('#student').value.trim(),res=document.querySelector('#result');res.hidden=false;res.innerHTML='<h2>Eredmény</h2><p class="final-alert">'+(autoEnd?'A 35 perc letelt, a teszt automatikusan lezárult.':'A teszt lezárult.')+' A kihagyott részek 0 pontot kaptak. A névre szóló PDF letöltése elindult.</p><p id="who"></p><p id="class-result"></p><p><b>'+total+' / '+maxPoints+' pont ('+percent(total)+'%) · Érdemjegy: '+grade(total)+' ('+['','elégtelen','elégséges','közepes','jó','jeles'][grade(total)]+')</b></p><p>Játéklogika: '+sub[0]+'/6 · Programépítés: '+sub[1]+'/2 · Pályakialakítás: '+sub[2]+'/5 · Kihívás: '+sub[3]+'/2 · Ikonok és programcsempék: '+sub[4]+'/15.</p>';document.querySelector('#who').textContent=student;document.querySelector('#class-result').textContent='Osztály: '+className;sendResultToDrive(student,className,total,sub);document.querySelector('#setup').hidden=true;items.hidden=true;stepper.hidden=true;countdown.hidden=true;document.querySelector('#submit').hidden=true;res.focus();res.scrollIntoView();const pdfButton=document.createElement('button');pdfButton.type='button';pdfButton.id='pdf-download';pdfButton.textContent='PDF letöltése';pdfButton.style.cssText='margin-top:12px';pdfButton.onclick=()=>downloadReportPDF(student,className,{total},sub,details);res.append(pdfButton);downloadReportPDF(student,className,{total},sub,details)}
+function finish(autoEnd=false){if(finished||!started)return;finished=true;clearInterval(timerInterval);let data=quizData(),classChoice=document.querySelector('#schoolClass').value,className=classChoice==='egyeb'?document.querySelector('#otherClass').value.trim():classChoice,total=0,sub=[0,0,0,0,0],details=[];items.querySelectorAll('fieldset').forEach((f,i)=>{let points=0,parts=[];keys[i].forEach((k,j)=>{let name='q'+i+(keys[i].length===1?'':'_'+j),chosen=data.get(name),correct=String(chosen)===String(k),score=Number(correct);points+=score;let controls=[...f.querySelectorAll('[name="'+name+'"]')],selectedText='Kihagyva',expectedText='—';if(controls.length&&controls[0].tagName==='SELECT'){let sel=controls[0];selectedText=sel.value?sel.options[sel.selectedIndex].text:'Kihagyva';let opt=[...sel.options].find(o=>o.value===String(k));expectedText=opt?opt.text:'—'}else{let selected=controls.find(c=>c.checked),expected=controls.find(c=>c.value===String(k));selectedText=selected?textOfChoice(selected):'Kihagyva';expectedText=expected?textOfChoice(expected):reasons[i][0]}let why=reasons[i][1]||'A helyes válasz teljesíti a feladatban megadott feltételt.';if(!correct)why=(selectedText==='Kihagyva'?'Üresen maradt, ezért erre a részre 0 pont jár. ':'A megjelölt válasz nem teljesíti a feladat feltételét. ')+why;parts.push({label:partLabels[i][j]||'Válasz',points:score,max:1,selected:selectedText,expected:expectedText,why})});total+=points;sub[groups[i]]+=points;details.push({title:taskLabels[i]?taskLabels[i]+' feladat':'Ikon '+(questionOrder[i]-13)+' feladat',prompt:f.querySelector('p')?.innerText||'',points,max:keys[i].length,parts});f.disabled=true});let student=document.querySelector('#student').value.trim(),res=document.querySelector('#result');res.hidden=false;res.innerHTML='<h2>Eredmény</h2><p class="final-alert">'+(autoEnd?'A 35 perc letelt, a teszt automatikusan lezárult.':'A teszt lezárult.')+' A kihagyott részek 0 pontot kaptak. A névre szóló PDF letöltése elindult.</p><p id="who"></p><p id="class-result"></p><p><b>'+total+' / '+maxPoints+' pont ('+percent(total)+'%) · Érdemjegy: '+grade(total)+' ('+['','elégtelen','elégséges','közepes','jó','jeles'][grade(total)]+')</b></p><p>Játéklogika: '+sub[0]+'/6 · Programépítés: '+sub[1]+'/2 · Pályakialakítás: '+sub[2]+'/5 · Kihívás: '+sub[3]+'/2 · Ikonok és programcsempék: '+sub[4]+'/15.</p>';document.querySelector('#who').textContent=student;document.querySelector('#class-result').textContent='Osztály: '+className;clearState();sendResultToDrive(student,className,total,sub,Math.min(TEST_MS/1000,Math.max(0,Math.round((Date.now()-(endTime-TEST_MS))/1000))),details.map((d,i)=>({id:questionOrder[i]+1,points:d.points,max:d.max,question:d.prompt})));document.querySelector('#setup').hidden=true;items.hidden=true;stepper.hidden=true;countdown.hidden=true;document.querySelector('#submit').hidden=true;res.focus();res.scrollIntoView();const pdfButton=document.createElement('button');pdfButton.type='button';pdfButton.id='pdf-download';pdfButton.textContent='PDF letöltése';pdfButton.style.cssText='margin-top:12px';pdfButton.onclick=()=>downloadReportPDF(student,className,{total},sub,details);res.append(pdfButton);downloadReportPDF(student,className,{total},sub,details)}
 document.querySelector('#quiz').onsubmit=function(e){e.preventDefault();if(!started||finished||!document.querySelector('#result').hidden)return;if(currentStep<taskFields.length-1)return;finish(false)};
-</script></html>
+function saveState(){
+  if(!started||finished)return;
+  const answers=[...items.querySelectorAll('input,select,textarea')].filter(c=>c.name&&(c.type==='radio'||c.type==='checkbox'?c.checked:c.value)).map(c=>[c.name,c.value]);
+  try{localStorage.setItem(STATE_KEY,JSON.stringify({order:questionOrder,answers,step:currentStep,endTime,submissionId,student:document.querySelector('#student').value,schoolClass:classSelect.value,otherClass:otherClassInput.value}))}catch(e){}
+}
+function clearState(){try{localStorage.removeItem(STATE_KEY)}catch(e){}}
+function newId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)}
+items.addEventListener('change',saveState);
+items.addEventListener('input',saveState);
+document.querySelector('#next-task').addEventListener('click',saveState);
+document.querySelector('#start-test').addEventListener('click',()=>{if(started){submissionId=submissionId||newId();saveState()}});
+window.addEventListener('beforeunload',e=>{if(started&&(!finished||!resultSaved)){saveState();e.preventDefault();e.returnValue=''}});
+function restoreState(){
+  const st=savedState;
+  if(!st)return;
+  if(!confirm('Megszakadt teszt: '+st.student+'. Folytatod?\n\nHa nem te vagy, válaszd a Mégse gombot.')){clearState();location.reload();return}
+  document.querySelector('#student').value=st.student;
+  classSelect.value=st.schoolClass;
+  classSelect.dispatchEvent(new Event('change'));
+  otherClassInput.value=st.otherClass;
+  st.answers.forEach(([name,value])=>{
+    items.querySelectorAll('[name="'+name+'"]').forEach(c=>{
+      if(c.type==='radio'||c.type==='checkbox'){if(c.value===value)c.checked=true}else c.value=value;
+    });
+  });
+  started=true;submissionId=st.submissionId;endTime=st.endTime;currentStep=st.step;
+  document.querySelector('#student').readOnly=true;classSelect.disabled=true;otherClassInput.readOnly=true;
+  document.querySelector('#setup').hidden=true;items.hidden=false;countdown.hidden=false;
+  showTask();updateEmpty();updateInstantFeedback();
+  timerInterval=setInterval(updateCountdown,250);updateCountdown();
+}
+/* Az első válasz végleges */
+function lockAnswers(){
+  items.querySelectorAll('input[type="radio"]:checked').forEach(chosen=>{
+    items.querySelectorAll('input[type="radio"][name="'+chosen.name+'"]').forEach(c=>{if(c!==chosen)c.disabled=true});
+  });
+  items.querySelectorAll('select').forEach(sel=>{if(sel.value)[...sel.options].forEach(o=>o.disabled=!o.selected)});
+}
+items.addEventListener('change',lockAnswers);
+
+/* Automatikus beadás az utolsó kérdés megválaszolása után */
+const submitButton=document.querySelector('#submit'),autoNote=document.createElement('p');
+autoNote.id='auto-note';autoNote.setAttribute('role','status');autoNote.hidden=true;
+submitButton.insertAdjacentElement('afterend',autoNote);
+let autoTimer=null;
+function lastTaskAnswered(){
+  const controls=[...taskFields[taskFields.length-1].querySelectorAll('input[type="radio"],select')];
+  return controls.length>0&&controls.every(c=>c.tagName==='SELECT'?c.value:controls.some(o=>o.name===c.name&&o.checked));
+}
+function startAutoSubmit(){
+  if(autoTimer||!started||finished||currentStep!==taskFields.length-1||!lastTaskAnswered())return;
+  const deadline=Date.now()+10000;
+  autoNote.hidden=false;
+  const tick=()=>{
+    if(finished){clearInterval(autoTimer);autoNote.hidden=true;return}
+    const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+    autoNote.textContent='A teszt '+left+' másodperc múlva automatikusan beadásra kerül.';
+    if(!left){clearInterval(autoTimer);autoNote.hidden=true;finish(false)}
+  };
+  autoTimer=setInterval(tick,250);tick();
+}
+items.addEventListener('change',startAutoSubmit);
+submitButton.addEventListener('click',()=>{autoNote.hidden=true});
+
+restoreState();
+lockAnswers();
+startAutoSubmit();
+</script><style>
+[hidden]{display:none!important}
+#quiz fieldset label:has(input:disabled:not(:checked)){opacity:.45;cursor:not-allowed}
+#submit{display:block;width:100%;max-width:460px;margin:24px auto 8px;padding:20px 28px;font-size:1.5rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:#c2410c;border:4px solid #fff;border-radius:16px;box-shadow:0 0 0 4px #c2410c,0 10px 24px #0005;cursor:pointer;animation:submit-pulse 1.4s ease-in-out infinite}
+#submit:hover,#submit:focus-visible{background:#9a3412;outline:4px solid #f0c85a;outline-offset:6px}
+#auto-note{text-align:center;font-weight:800;font-size:1.15rem}
+@keyframes submit-pulse{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){#submit{animation:none}}
+</style></html>
 
 
 
